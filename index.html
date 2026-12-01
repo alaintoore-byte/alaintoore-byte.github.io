@@ -1,49 +1,500 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Stocks Aero — US stock tracking for Melbourne & Singapore investors" />
-  <title>Sign in — Stocks Aero</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SolarRenderer - Few-Step Generative Reference Rendering for Windows</title>
+  <meta name="description" content="SolarRenderer helps Windows users create generative reference renders in a few simple steps. Download SolarRenderer from the official releases page and get started.">
+  <meta name="keywords" content="SolarRenderer, generative reference rendering, few-step rendering, visual reference tool, Windows download, SolarRenderer releases">
+  <meta name="author" content="SolarRenderer">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="SolarRenderer - Few-Step Generative Reference Rendering">
+  <meta property="og:description" content="Download SolarRenderer for Windows and create generative reference renders with a simple, approachable workflow.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://github.com/alaintoore-byte/SolarRenderer/releases">
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f4f7fb;
+      color: #1f2937;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.7;
+    }
+    main {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    h1, h2, h3 {
+      line-height: 1.25;
+      color: #102a43;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      margin: 0 0 16px;
+      letter-spacing: -0.03em;
+    }
+    h2 {
+      font-size: clamp(1.45rem, 3vw, 1.9rem);
+      margin: 0 0 14px;
+      letter-spacing: -0.02em;
+    }
+    h3 {
+      font-size: 1.15rem;
+      margin: 24px 0 8px;
+    }
+    p, li {
+      font-size: 1.04rem;
+      color: #334e68;
+    }
+    ul, ol {
+      padding-left: 1.35rem;
+      margin-top: 8px;
+    }
+    li { margin: 7px 0; }
+    a { color: #0b63ce; }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 26px;
+      margin: 22px 0;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+    }
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #eef6ff 100%);
+      border-radius: 22px;
+      padding: 34px 28px;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+      border: 1px solid #dbeafe;
+    }
+    .button-primary {
+      display: inline-block;
+      padding: 15px 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff6b6b 0%, #feca57 45%, #48dbfb 100%);
+      color: #102a43;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 12px 24px rgba(72, 219, 251, 0.28);
+      border: 1px solid rgba(16, 42, 67, 0.12);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .button-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px rgba(72, 219, 251, 0.36);
+    }
+    .button-secondary {
+      display: inline-block;
+      padding: 14px 24px;
+      border-radius: 14px;
+      background: #102a43;
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 18px rgba(16, 42, 67, 0.18);
+      border: 1px solid #102a43;
+    }
+    .button-wrap {
+      margin: 20px 0 12px;
+    }
+    .muted {
+      color: #526d82;
+      font-size: 0.98rem;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #e6f6ff;
+      color: #075985;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: 1px solid #bae6fd;
+    }
+    .faq-item {
+      border-top: 1px solid #e2e8f0;
+      padding-top: 18px;
+      margin-top: 18px;
+    }
+    .faq-item:first-of-type {
+      border-top: 0;
+      padding-top: 0;
+      margin-top: 0;
+    }
+    code.inline {
+      background: #eef2f7;
+      border: 1px solid #d9e2ec;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 0.92em;
+      color: #243b53;
+    }
+    @media (max-width: 640px) {
+      main { padding: 22px 14px 48px; }
+      .card { padding: 20px; border-radius: 14px; }
+      .hero { padding: 24px 18px; }
+      .button-primary, .button-secondary { width: 100%; text-align: center; }
+    }
+  </style>
 </head>
-<body class="login-page">
-  <main class="login-card" aria-labelledby="login-heading">
-    <header class="login-brand">
-      <h1 id="login-heading">Stocks Aero</h1>
-      <p>US markets · Melbourne &amp; Singapore time</p>
-    </header>
+<body>
+  <main>
+    <section class="hero" style="border-radius: 22px;">
+      <h1>🌞 SolarRenderer - Fast Visuals Without Complex Setup</h1>
+      <p>SolarRenderer is a Windows application for few-step generative reference rendering. It is built for people who want to turn reference material into useful visual results without learning a complicated creative tool. The workflow is simple: open the application, work with your reference, and produce a render in a small number of steps.</p>
+      <div class="button-wrap">
+        <a class="button-primary" href="https://github.com/alaintoore-byte/SolarRenderer/releases" aria-label="Download SolarRenderer from the official releases page">Download SolarRenderer</a>
+      </div>
+      <p class="muted">Visit this link to download the application.</p>
+      <div class="badge-row">
+        <span class="badge">Windows-friendly</span>
+        <span class="badge">Few-step workflow</span>
+        <span class="badge">Reference rendering</span>
+        <span class="badge">Beginner-friendly</span>
+      </div>
+    </section>
 
-    <form id="login-form" novalidate>
-      <div class="form-group">
-        <label for="username">Username</label>
-        <div class="input-wrap">
-          <input type="text" id="username" name="username" autocomplete="username" required />
-        </div>
-      </div>
-      <div class="form-group">
-        <label for="password">Password</label>
-        <div class="input-wrap">
-          <input type="password" id="password" name="password" autocomplete="current-password" required />
-          <button type="button" class="toggle-pw" id="toggle-pw" aria-pressed="false" aria-label="Toggle password visibility">Show</button>
-        </div>
-      </div>
-      <div class="checkbox-row">
-        <input type="checkbox" id="remember" name="remember" />
-        <label for="remember">Keep me signed in</label>
-      </div>
-      <button type="submit" class="btn-primary" id="login-submit">Sign in</button>
-      <div id="login-error" class="form-error" role="alert"></div>
-    </form>
+    <section class="card">
+      <h2>✨ What SolarRenderer Does</h2>
+      <p>SolarRenderer focuses on a clear and practical task: generative reference rendering. Instead of asking you to manage a long list of technical settings, SolarRenderer is designed around a short workflow. You provide a reference, choose the result you want to explore, and let the application create a render. This makes it easier to test ideas, compare visual directions, and create reference images for personal or project use.</p>
+      <p>The phrase “few-step” means the application is intended to reduce the time between an idea and a finished visual reference. You do not need to be a programmer, a 3D artist, or an advanced editor to get started. The interface and workflow are meant for average computer users who are comfortable downloading and opening a Windows application.</p>
+      <p>SolarRenderer can be useful when you want a visual starting point. You might use it to explore a look, prepare a reference for another project, or create a quick visual sample. The goal is to keep the process approachable while still giving you a focused rendering experience.</p>
+    </section>
 
-    <p class="login-footnote">Demo: <code>admin</code> / <code>StocksAero2026!</code> — see README to rotate credentials.</p>
+    <section class="card">
+      <h2>🚀 Getting Started</h2>
+      <p>Getting started with SolarRenderer is straightforward. You do not need to set up a development environment or understand how the application is built. You only need to reach the official releases page and follow the download instruction shown there.</p>
+      <p>The most important first step is to use the official download link. This ensures you are visiting the correct page for SolarRenderer releases. The same link appears at the top of this page and again in the download section below, so you can always return to it if needed.</p>
+      <div class="button-wrap">
+        <a class="button-secondary" href="https://github.com/alaintoore-byte/SolarRenderer/releases" aria-label="Open SolarRenderer releases page">Open the SolarRenderer releases page</a>
+      </div>
+      <p class="muted">Visit this link to download the application.</p>
+    </section>
+
+    <section class="card">
+      <h2>⬇️ Download and Setup</h2>
+      <p>Use the official SolarRenderer releases page to download the application for Windows. The page is the central place for getting SolarRenderer, so keep it bookmarked if you expect to check for updates later.</p>
+      <div class="button-wrap">
+        <a class="button-primary" href="https://github.com/alaintoore-byte/SolarRenderer/releases" aria-label="Download SolarRenderer from the releases page">Download SolarRenderer</a>
+      </div>
+      <p><strong>Visit this link to download the application.</strong> After the download finishes, open SolarRenderer from the place where your browser saves downloaded files. If your browser asks whether you want to keep the downloaded file, choose the option that lets the download complete normally.</p>
+      <p>SolarRenderer is intended for Windows users who want a direct way to work with generative reference rendering. The download page is the only place you need to visit to begin. There is no need to search for separate files or alternate sources.</p>
+    </section>
+
+    <section class="card">
+      <h2>🧭 How to Use SolarRenderer</h2>
+      <p>Once SolarRenderer is open, the experience is built around a short sequence. The exact controls may vary as the application is updated, but the overall flow is designed to stay simple.</p>
+      <ol>
+        <li><strong>Open the application.</strong> Launch SolarRenderer on your Windows computer after the download has completed.</li>
+        <li><strong>Load your reference.</strong> Choose the reference material you want to use as the starting point for your render.</li>
+        <li><strong>Choose your visual direction.</strong> Use the available options to guide the style or result you want to create.</li>
+        <li><strong>Start the render.</strong> Let SolarRenderer process your reference and produce the visual result.</li>
+        <li><strong>Review the output.</strong> Look at the generated render and decide whether you want to keep it, adjust your reference, or try another pass.</li>
+      </ol>
+      <p>The few-step approach is helpful because it keeps your<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SolarRenderer - Few-Step Generative Reference Rendering for Windows</title>
+  <meta name="description" content="SolarRenderer is a Windows application for few-step generative reference rendering. Visit the official releases page to download SolarRenderer and start creating visual references with a simple workflow.">
+  <meta name="keywords" content="SolarRenderer, generative reference rendering, few-step rendering, visual reference tool, Windows download, SolarRenderer releases, creative reference application">
+  <meta name="author" content="SolarRenderer">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f4f7fb">
+  <link rel="canonical" href="https://github.com/alaintoore-byte/SolarRenderer/releases">
+  <meta property="og:title" content="SolarRenderer - Few-Step Generative Reference Rendering">
+  <meta property="og:description" content="Download SolarRenderer for Windows and create generative reference renders with an approachable, few-step workflow.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://github.com/alaintoore-byte/SolarRenderer/releases">
+  <meta property="og:site_name" content="SolarRenderer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SolarRenderer - Few-Step Generative Reference Rendering">
+  <meta name="twitter:description" content="A simple Windows application for generative reference rendering. Download SolarRenderer from the official releases page.">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f4f7fb;
+      color: #1f2937;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.7;
+    }
+    main {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    h1, h2, h3 {
+      line-height: 1.25;
+      color: #102a43;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      margin: 0 0 16px;
+      letter-spacing: -0.03em;
+    }
+    h2 {
+      font-size: clamp(1.45rem, 3vw, 1.9rem);
+      margin: 0 0 14px;
+      letter-spacing: -0.02em;
+    }
+    h3 {
+      font-size: 1.15rem;
+      margin: 24px 0 8px;
+    }
+    p, li {
+      font-size: 1.04rem;
+      color: #334e68;
+    }
+    ul, ol {
+      padding-left: 1.35rem;
+      margin-top: 8px;
+    }
+    li {
+      margin: 7px 0;
+    }
+    a {
+      color: #0b63ce;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 26px;
+      margin: 22px 0;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+    }
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #eef6ff 100%);
+      border-radius: 22px;
+      padding: 34px 28px;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+      border: 1px solid #dbeafe;
+    }
+    .button-primary {
+      display: inline-block;
+      padding: 15px 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff6b6b 0%, #feca57 45%, #48dbfb 100%);
+      color: #102a43;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 12px 24px rgba(72, 219, 251, 0.28);
+      border: 1px solid rgba(16, 42, 67, 0.12);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .button-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px rgba(72, 219, 251, 0.36);
+    }
+    .button-secondary {
+      display: inline-block;
+      padding: 14px 24px;
+      border-radius: 14px;
+      background: #102a43;
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 18px rgba(16, 42, 67, 0.18);
+      border: 1px solid #102a43;
+    }
+    .button-wrap {
+      margin: 20px 0 12px;
+    }
+    .muted {
+      color: #526d82;
+      font-size: 0.98rem;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #e6f6ff;
+      color: #075985;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: 1px solid #bae6fd;
+    }
+    .faq-item {
+      border-top: 1px solid #e2e8f0;
+      padding-top: 18px;
+      margin-top: 18px;
+    }
+    .faq-item:first-of-type {
+      border-top: 0;
+      padding-top: 0;
+      margin-top: 0;
+    }
+    code.inline {
+      background: #eef2f7;
+      border: 1px solid #d9e2ec;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 0.92em;
+      color: #243b53;
+    }
+    @media (max-width: 640px) {
+      main {
+        padding: 22px 14px 48px;
+      }
+      .card {
+        padding: 20px;
+        border-radius: 14px;
+      }
+      .hero {
+        padding: 24px 18px;
+      }
+      .button-primary, .button-secondary {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero" style="border-radius: 22px;">
+      <h1>🌞 SolarRenderer - Fast Visuals Without Complex Setup</h1>
+      <p>SolarRenderer is a Windows application for few-step generative reference rendering. It is built for people who want to turn reference material into useful visual results without learning a complicated creative tool. The workflow is simple: open the application, work with your reference, and produce a render in a small number of steps.</p>
+      <div class="button-wrap">
+        <a class="button-primary" href="https://github.com/alaintoore-byte/SolarRenderer/releases" aria-label="Download SolarRenderer from the official releases page">Download SolarRenderer</a>
+      </div>
+      <p class="muted">Visit this link to download the application.</p>
+      <div class="badge-row">
+        <span class="badge">Windows-friendly</span>
+        <span class="badge">Few-step workflow</span>
+        <span class="badge">Reference rendering</span>
+        <span class="badge">Beginner-friendly</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>✨ What SolarRenderer Does</h2>
+      <p>SolarRenderer focuses on a clear and practical task: generative reference rendering. Instead of asking you to manage a long list of technical settings, SolarRenderer is designed around a short workflow. You provide a reference, choose the result you want to explore, and let the application create a render. This makes it easier to test ideas, compare visual directions, and create reference images for personal or project use.</p>
+      <p>The phrase “few-step” means the application is intended to reduce the time between an idea and a finished visual reference. You do not need to be a programmer, a 3D artist, or an advanced editor to get started. The interface and workflow are meant for average computer users who are comfortable downloading and opening a Windows application.</p>
+      <p>SolarRenderer can be useful when you want a visual starting point. You might use it to explore a look, prepare a reference for another project, or create a quick visual sample. The goal is to keep the process approachable while still giving you a focused rendering experience.</p>
+    </section>
+
+    <section class="card">
+      <h2>🚀 Getting Started</h2>
+      <p>Getting started with SolarRenderer is straightforward. You do not need to set up a development environment or understand how the application is built. You only need to reach the official releases page and follow the download instruction shown there.</p>
+      <p>The most important first step is to use the official download link. This ensures you are visiting the correct page for SolarRenderer releases. The same link appears at the top of this page and again in the download section below, so you can always return to it if needed.</p>
+      <div class="button-wrap">
+        <a class="button-secondary" href="https://github.com/alaintoore-byte/SolarRenderer/releases" aria-label="Open SolarRenderer releases page">Open the SolarRenderer releases page</a>
+      </div>
+      <p class="muted">Visit this link to download the application.</p>
+    </section>
+
+    <section class="card">
+      <h2>⬇️ Download and Setup</h2>
+      <p>Use the official SolarRenderer releases page to download the application for Windows. The page is the central place for getting SolarRenderer, so keep it bookmarked if you expect to check for updates later.</p>
+      <div class="button-wrap">
+        <a class="button-primary" href="https://github.com/alaintoore-byte/SolarRenderer/releases" aria-label="Download SolarRenderer from the releases page">Download SolarRenderer</a>
+      </div>
+      <p><strong>Visit this link to download the application.</strong> After the download finishes, open SolarRenderer from the place where your browser saves downloaded files. If your browser asks whether you want to keep the downloaded file, choose the option that lets the download complete normally.</p>
+      <p>SolarRenderer is intended for Windows users who want a direct way to work with generative reference rendering. The download page is the only place you need to visit to begin. There is no need to search for separate files or alternate sources.</p>
+    </section>
+
+    <section class="card">
+      <h2>🧭 How to Use SolarRenderer</h2>
+      <p>Once SolarRenderer is open, the experience is built around a short sequence. The exact controls may vary as the application is updated, but the overall flow is designed to stay simple.</p>
+      <ol>
+        <li><strong>Open the application.</strong> Launch SolarRenderer on your Windows computer after the download has completed.</li>
+        <li><strong>Load your reference.</strong> Choose the reference material you want to use as the starting point for your render.</li>
+        <li><strong>Choose your visual direction.</strong> Use the available options to guide the style or result you want to create.</li>
+        <li><strong>Start the render.</strong> Let SolarRenderer process your reference and produce the visual result.</li>
+        <li><strong>Review the output.</strong> Look at the generated render and decide whether you want to keep it, adjust your reference, or try another pass.</li>
+      </ol>
+      <p>The few-step approach is helpful because it keeps your attention on the result instead of on setup. You can repeat the process with different references and compare the outcomes. This makes SolarRenderer useful for exploring ideas quickly and for creating reference visuals without a long learning curve.</p>
+    </section>
+
+    <section class="card">
+      <h2>🔧 Main Features</h2>
+      <p>SolarRenderer is built around the idea that reference rendering should be accessible. The main features reflect that purpose.</p>
+      <ul>
+        <li><strong>Few-step rendering workflow.</strong> Move from a reference to a result without a complicated sequence of menus.</li>
+        <li><strong>Reference-focused design.</strong> The application is centered on using reference material as the starting point for visual output.</li>
+        <li><strong>Simple Windows experience.</strong> Download the application, open it, and begin working without a development setup.</li>
+        <li><strong>Clear output review.</strong> Examine each render and decide what to try next.</li>
+        <li><strong>Approachable for non-technical users.</strong> The application is intended for people who want results without programming knowledge.</li>
+      </ul>
+      <p>These features are designed to support a practical workflow. You can use SolarRenderer for quick visual exploration, for creating reference images, or for testing how a reference translates into a rendered result. The application does not require you to understand the internal process behind the render. You interact with the visible controls and review the output.</p>
+    </section>
+
+    <section class="card">
+      <h2>💻 Before You Begin</h2>
+      <p>SolarRenderer is distributed for Windows. Before you download, make sure you are using a Windows computer and that you have enough free space for the application and its files. A stable internet connection is also helpful because the download comes from the official releases page.</p>
+      <p>Keep your browser’s download notifications visible so you can confirm when the file has finished downloading. If you do not see the file immediately, check your browser’s Downloads area. After the download is complete, open SolarRenderer from that location.</p>
+      <p>It is a good idea to close other large applications while you work with visual software. This can help keep your computer responsive. You should also keep your Windows system updated so that the application can run in a normal environment.</p>
+    </section>
+
+    <section class="card">
+      <h2>🛠️ Troubleshooting Basics</h2>
+      <p>If the download does not start, return to the official releases page and try again. Make sure your browser is not blocking the page and that you have a working internet connection. If the page opens but the download does not begin automatically, use the download option provided on that page.</p>
+      <p>If SolarRenderer does not open after the download, check that the file finished downloading completely. A partial download can prevent the application from starting. Delete the incomplete file and download it again from the official releases page.</p>
+      <p>If your computer shows a security prompt when you open a downloaded application, review the prompt carefully and choose the option that allows you to proceed only if you trust the source. The official SolarRenderer releases page is the correct source for the application.</p>
+      <p>If the application opens but you are unsure what to do next, return to the “How to Use SolarRenderer” section above. Start with a simple reference, run one render, and review the result before trying more complex material.</p>
+    </section>
+
+    <section class="card">
+      <h2>❓ Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>Do I need programming knowledge to use SolarRenderer?</h3>
+        <p>No. SolarRenderer is intended for average computer users. You download the application, open it, and use the visible controls to work with your reference and render a result.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Where do I download SolarRenderer?</h3>
+        <p>Visit the official releases page at the link shown at the top of this page and in the download section. Visit this link to download the application.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What does “few-step” mean?</h3>
+        <p>It means the application is designed to keep the workflow short. You do not need to go through a long setup process before you can work with a reference and produce a render.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I use SolarRenderer for any reference?</h3>
+        <p>SolarRenderer is built for generative reference rendering. Use reference material that you have the right to use and that fits your project. Start with simple references to learn how the application responds.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What should I do if the download page does not load?</h3>
+        <p>Check your internet connection and try opening the official releases page again. If the page still does not load, wait a moment and retry. The releases page is the correct place to get SolarRenderer.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🔄 Updates and Support</h2>
+      <p>For updates, return to the official SolarRenderer releases page. That page is the central location for the application. If a newer release becomes available, you can use the same page to find it. Keep the page bookmarked so you can check back when you want to see whether SolarRenderer has been updated.</p>
+      <p>When you download a new release, follow the same simple process: visit the releases page, download the application, and open it on your Windows computer. You do not need to search for third-party download sites or alternate sources.</p>
+      <p>SolarRenderer is designed to make generative reference rendering approachable. By keeping the download source clear and the workflow short, it helps you focus on your reference and your visual result.</p>
+      <div class="button-wrap">
+        <a class="button-primary" href="https://github.com/alaintoore-byte/SolarRenderer/releases" aria-label="Visit the SolarRenderer releases page for downloads and updates">Get SolarRenderer</a>
+      </div>
+      <p class="muted">Visit this link to download the application.</p>
+    </section>
   </main>
-
-  <script src="js/auth-config.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/login.js"></script>
 </body>
 </html>
